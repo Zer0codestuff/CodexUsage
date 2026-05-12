@@ -1,0 +1,18 @@
+import SwiftUI
+
+struct ContentView: View {
+    @StateObject private var viewModel = CodexUsageViewModel()
+
+    var body: some View {
+        TabView {
+            DashboardView(refresher: viewModel.refresher)
+                .tabItem { Label("Dashboard", systemImage: "gauge.with.dots.needle.33percent") }
+            SettingsView(viewModel: viewModel)
+                .tabItem { Label("Settings", systemImage: "gear") }
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}
