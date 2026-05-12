@@ -30,7 +30,7 @@ final class CodexQuotaRefresher: ObservableObject {
         defer { isRefreshing = false }
 
         guard let command = resolver.resolve() else {
-            errorMessage = "Provider missing. Expected ~/.hermes/scripts/codex-quota.py or configure a custom command."
+            errorMessage = "Provider missing. Choose Codex, Claude Code, or configure a custom command in Settings."
             return
         }
 

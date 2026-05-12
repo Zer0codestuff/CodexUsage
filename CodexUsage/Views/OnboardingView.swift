@@ -6,7 +6,7 @@ struct OnboardingView: View {
             Text("No quota data yet")
                 .font(.headline)
                 .foregroundStyle(.white)
-            Text("Refresh to read ~/.hermes/scripts/codex-quota.py, or configure a custom provider command in Settings.")
+            Text("Refresh to read your selected Codex or Claude Code provider, or configure a custom command in Settings.")
                 .foregroundStyle(Color(red: 0.60, green: 0.64, blue: 0.78))
         }
         .padding()

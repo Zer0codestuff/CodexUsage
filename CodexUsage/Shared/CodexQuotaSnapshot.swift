@@ -28,9 +28,22 @@ public struct CodexQuotaSnapshot: Codable, Equatable, Sendable {
             sessionResetAt: Date().addingTimeInterval(82 * 60),
             weeklyResetAt: Date().addingTimeInterval((6 * 24 + 8) * 3600),
             lastUpdatedAt: Date(),
-            providerName: "Sample",
+            providerName: "Codex",
             rawOutput: "Codex quota: session 46% (reset 05-12 12:07); weekly 78% (reset 05-15 19:44)",
-            status: .musing
+            status: .ready
+        )
+    }
+
+    public static var claudeSample: CodexQuotaSnapshot {
+        CodexQuotaSnapshot(
+            sessionPercent: 50,
+            weeklyPercent: 11,
+            sessionResetAt: Date().addingTimeInterval(82 * 60),
+            weeklyResetAt: Date().addingTimeInterval((6 * 24 + 8) * 3600),
+            lastUpdatedAt: Date(),
+            providerName: "Claude Code",
+            rawOutput: "Claude Code usage: current 50% (reset 05-12 12:07); weekly 11% (reset 05-15 19:44)",
+            status: .ready
         )
     }
 }

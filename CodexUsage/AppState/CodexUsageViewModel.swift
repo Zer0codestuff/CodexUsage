@@ -3,6 +3,7 @@ import Foundation
 @MainActor
 final class CodexUsageViewModel: ObservableObject {
     @Published var customProviderCommand: String
+    @Published var selectedProviderKind: UsageProviderKind
     let refresher: CodexQuotaRefresher
     private let resolver: ProviderCommandResolver
 
@@ -10,9 +11,15 @@ final class CodexUsageViewModel: ObservableObject {
         self.resolver = resolver
         self.refresher = refresher
         self.customProviderCommand = resolver.customProviderCommand()
+        self.selectedProviderKind = resolver.selectedProviderKind()
+    }
+
+    func saveProviderSelection() {
+        resolver.setSelectedProviderKind(selectedProviderKind)
     }
 
     func saveCustomProviderCommand() {
+        saveProviderSelection()
         resolver.setCustomProviderCommand(customProviderCommand.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : customProviderCommand)
     }
 

@@ -14,7 +14,7 @@ final class CodexQuotaCoreTests: XCTestCase {
         XCTAssertEqual(snapshot.sessionPercent, 46)
         XCTAssertEqual(snapshot.weeklyPercent, 78)
         XCTAssertEqual(snapshot.providerName, "Test")
-        XCTAssertEqual(snapshot.status, .musing)
+        XCTAssertEqual(snapshot.status, .ready)
         XCTAssertEqual(snapshot.rawOutput, "Codex quota: session 46% (reset 05-12 12:07); weekly 78% (reset 05-15 19:44)")
     }
 
@@ -91,5 +91,26 @@ final class CodexQuotaCoreTests: XCTestCase {
         let resolver = ProviderCommandResolver(fileManager: .default, defaults: UserDefaults(suiteName: "CodexUsageTests-\(UUID().uuidString)")!)
         let candidate = resolver.defaultHermesProviderURL(homeDirectory: URL(fileURLWithPath: "/Users/example"))
         XCTAssertEqual(candidate.path, "/Users/example/.hermes/scripts/codex-quota.py")
+    }
+
+    func testParsesClaudeCurrentTextOutput() throws {
+        let now = ISO8601DateFormatter().date(from: "2026-05-12T11:12:00+02:00")!
+        let snapshot = try CodexQuotaParser.parse(
+            "Claude Code usage: current 50% (reset 05-12 12:07); weekly 11% (reset 05-15 19:44)",
+            now: now,
+            calendar: Calendar(identifier: .gregorian),
+            timeZone: TimeZone(secondsFromGMT: 7200)!,
+            providerName: "Claude Code"
+        )
+
+        XCTAssertEqual(snapshot.sessionPercent, 50)
+        XCTAssertEqual(snapshot.weeklyPercent, 11)
+        XCTAssertEqual(snapshot.providerName, "Claude Code")
+    }
+
+    func testProviderCommandResolverUsesCurrentHomeDirectoryForClaude() {
+        let resolver = ProviderCommandResolver(fileManager: .default, defaults: UserDefaults(suiteName: "CodexUsageTests-\(UUID().uuidString)")!)
+        let candidate = resolver.defaultClaudeProviderURL(homeDirectory: URL(fileURLWithPath: "/Users/example"))
+        XCTAssertEqual(candidate.path, "/Users/example/.hermes/scripts/claude-quota.py")
     }
 }

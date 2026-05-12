@@ -17,7 +17,7 @@ public enum CodexQuotaParser {
             return try parseJSON(jsonData, rawOutput: trimmed, now: now, providerName: providerName)
         }
 
-        let pattern = #"session\s+(\d+)%\s*\(reset\s+(\d{2}-\d{2}\s+\d{2}:\d{2})\)\s*;\s*weekly\s+(\d+)%\s*\(reset\s+(\d{2}-\d{2}\s+\d{2}:\d{2})\)"#
+        let pattern = #"(?:session|current)\s+(\d+)%\s*\(reset\s+(\d{2}-\d{2}\s+\d{2}:\d{2})\)\s*;\s*weekly\s+(\d+)%\s*\(reset\s+(\d{2}-\d{2}\s+\d{2}:\d{2})\)"#
         let regex = try NSRegularExpression(pattern: pattern, options: [.caseInsensitive])
         guard let match = regex.firstMatch(in: trimmed, range: NSRange(trimmed.startIndex..., in: trimmed)), match.numberOfRanges == 5 else {
             throw CodexQuotaParserError.malformedOutput(trimmed)
@@ -39,7 +39,7 @@ public enum CodexQuotaParser {
 
         let sessionReset = try ResetDateResolver.resolve(sessionResetString, now: now, calendar: calendar, timeZone: timeZone)
         let weeklyReset = try ResetDateResolver.resolve(weeklyResetString, now: now, calendar: calendar, timeZone: timeZone)
-        let status: QuotaStatus = sessionPercent < 15 || weeklyPercent < 20 ? .lowQuota : .musing
+        let status: QuotaStatus = sessionPercent < 15 || weeklyPercent < 20 ? .lowQuota : .ready
 
         return CodexQuotaSnapshot(
             sessionPercent: sessionPercent,
@@ -54,10 +54,15 @@ public enum CodexQuotaParser {
     }
 
     private struct JSONSnapshot: Decodable {
-        let sessionPercent: Int
-        let weeklyPercent: Int
+        let sessionPercent: Int?
+        let currentPercent: Int?
+        let weeklyPercent: Int?
         let sessionResetAt: Date?
+        let currentResetAt: Date?
         let weeklyResetAt: Date?
+
+        var resolvedSessionPercent: Int? { sessionPercent ?? currentPercent }
+        var resolvedSessionResetAt: Date? { sessionResetAt ?? currentResetAt }
     }
 
     private static func parseJSON(_ data: Data, rawOutput: String, now: Date, providerName: String) throws -> CodexQuotaSnapshot {
@@ -65,19 +70,21 @@ public enum CodexQuotaParser {
         decoder.dateDecodingStrategy = .iso8601
         do {
             let decoded = try decoder.decode(JSONSnapshot.self, from: data)
-            guard (0...100).contains(decoded.sessionPercent),
-                  (0...100).contains(decoded.weeklyPercent) else {
+            guard let sessionPercent = decoded.resolvedSessionPercent,
+                  let weeklyPercent = decoded.weeklyPercent,
+                  (0...100).contains(sessionPercent),
+                  (0...100).contains(weeklyPercent) else {
                 throw CodexQuotaParserError.malformedOutput(rawOutput)
             }
             return CodexQuotaSnapshot(
-                sessionPercent: decoded.sessionPercent,
-                weeklyPercent: decoded.weeklyPercent,
-                sessionResetAt: decoded.sessionResetAt,
+                sessionPercent: sessionPercent,
+                weeklyPercent: weeklyPercent,
+                sessionResetAt: decoded.resolvedSessionResetAt,
                 weeklyResetAt: decoded.weeklyResetAt,
                 lastUpdatedAt: now,
                 providerName: providerName,
                 rawOutput: rawOutput,
-                status: decoded.sessionPercent < 15 || decoded.weeklyPercent < 20 ? .lowQuota : .musing
+                status: sessionPercent < 15 || weeklyPercent < 20 ? .lowQuota : .ready
             )
         } catch {
             throw CodexQuotaParserError.malformedOutput(rawOutput)

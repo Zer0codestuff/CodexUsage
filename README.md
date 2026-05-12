@@ -1,15 +1,15 @@
 # Codex Usage
 
-Native macOS app + WidgetKit desktop widgets for visualizing Codex quota usage.
+Native macOS app + WidgetKit desktop widgets for visualizing Codex and Claude Code quota usage.
 
 Codex Usage is designed around a simple rule: the macOS app refreshes quota data, then the widgets render the latest stored snapshot. Widgets never run shell commands directly.
 
 ## What it does
 
-- Reads quota data from the current user's Codex/Hermes quota provider.
+- Reads quota data from the current user's Codex/Hermes or Claude Code quota provider.
 - Displays a dark compact dashboard in the macOS app.
 - Ships square, rectangular, and large WidgetKit widgets.
-- Uses Codex-themed visual assets for the app and widget UI.
+- Uses provider-specific visual themes for Codex and Claude Code.
 - Builds as a universal macOS binary: `arm64` + `x86_64`.
 
 ## Install
@@ -20,19 +20,37 @@ If the widget does not appear immediately, open the app once and wait a few seco
 
 ## Provider discovery
 
-By default the app looks for:
+In Settings, choose one of the supported providers:
+
+- Codex: reads the current user's Hermes/Codex provider script.
+- Claude Code: reads a Claude provider script when present, then falls back to `ccusage --json` if that command is installed.
+- Custom: runs a user-supplied shell command.
+
+Default provider paths:
 
 ```text
 ~/.hermes/scripts/codex-quota.py
+~/.hermes/scripts/claude-quota.py
 ```
 
-The path is resolved from the current user's home directory. No username is hardcoded.
-A custom provider command can be configured in app settings.
+Paths are resolved from the current user's home directory. No username is hardcoded.
 
 Expected text output:
 
 ```text
 Codex quota: session 46% (reset 05-12 12:07); weekly 78% (reset 05-15 19:44)
+Claude Code usage: current 50% (reset 05-12 12:07); weekly 11% (reset 05-15 19:44)
+```
+
+Expected JSON output:
+
+```json
+{
+  "currentPercent": 50,
+  "weeklyPercent": 11,
+  "currentResetAt": "2026-05-12T12:07:00+02:00",
+  "weeklyResetAt": "2026-05-15T19:44:00+02:00"
+}
 ```
 
 ## Shared snapshot storage
