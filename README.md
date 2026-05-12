@@ -1,13 +1,22 @@
 # Codex Usage
 
-Native universal macOS app + WidgetKit widget for visualizing Codex quota usage.
+Native macOS app + WidgetKit desktop widgets for visualizing Codex quota usage.
+
+Codex Usage is designed around a simple rule: the macOS app refreshes quota data, then the widgets render the latest stored snapshot. Widgets never run shell commands directly.
 
 ## What it does
 
 - Reads quota data from the current user's Codex/Hermes quota provider.
 - Displays a dark compact dashboard in the macOS app.
-- Ships a WidgetKit extension with small/medium dark quota widgets.
+- Ships square, rectangular, and large WidgetKit widgets.
+- Uses Codex-themed visual assets for the app and widget UI.
 - Builds as a universal macOS binary: `arm64` + `x86_64`.
+
+## Install
+
+Download or build the DMG, drag `CodexUsage.app` to `/Applications`, then open the app once. In macOS widget editing mode, search for `Codex Usage` and add the widget to the desktop.
+
+If the widget does not appear immediately, open the app once and wait a few seconds. macOS can cache WidgetKit extension registration.
 
 ## Provider discovery
 
@@ -28,15 +37,20 @@ Codex quota: session 46% (reset 05-12 12:07); weekly 78% (reset 05-15 19:44)
 
 ## Shared snapshot storage
 
-The app saves the latest parsed quota snapshot in two places:
+The app saves the latest parsed quota snapshot in the best available shared location:
 
-1. App Group UserDefaults: `group.com.zer0.codexusage`
-2. Portable fallback file: `~/Library/Application Support/CodexUsage/snapshot.json`
+1. App Group UserDefaults/container: `group.com.zer0.codexusage`, when a signed build enables the App Group entitlement.
+2. Portable fallback file: `~/Library/Application Support/CodexUsage/snapshot.json`, used for local development and simple unsigned/ad-hoc builds.
 
-The fallback keeps local development usable even without a paid Apple Developer signing identity.
-For a polished distributable build, configure a real Developer Team and enable the App Group capability for both the app and widget targets.
+The fallback keeps local development usable even without a paid Apple Developer signing identity. For a polished distributable build, configure a real Developer Team and enable the App Group capability for both the app and widget targets. See `docs/app-group-entitlements.md`.
 
 ## Development
+
+Requirements:
+
+- macOS 14 or newer
+- Xcode
+- XcodeGen
 
 Generate the Xcode project:
 
@@ -56,8 +70,26 @@ Build a universal release app:
 xcodebuild build -scheme CodexUsage -configuration Release -destination 'generic/platform=macOS'
 ```
 
+Create a simple DMG:
+
+```bash
+scripts/package-dmg.sh
+```
+
+The simple DMG is intended for local sharing/testing. For broad distribution, sign and notarize the app with a Developer ID certificate.
+
 Verify architectures:
 
 ```bash
 lipo -info ~/Library/Developer/Xcode/DerivedData/CodexUsage-*/Build/Products/Release/CodexUsage.app/Contents/MacOS/CodexUsage
 ```
+
+## Distribution status
+
+The project can build and package a universal DMG locally. Public distribution still needs:
+
+- Apple Developer ID signing
+- notarization
+- App Group entitlement enabled in the Apple Developer portal for signed builds
+
+The Codex visual assets in this repository were supplied by the project owner.

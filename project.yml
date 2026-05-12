@@ -26,10 +26,6 @@ targets:
     platform: macOS
     sources:
       - path: CodexUsage
-        excludes:
-          - Resources/Assets.xcassets
-      - path: CodexUsage/Resources/Assets.xcassets
-        type: folder.assetcatalog
     entitlements:
       path: CodexUsage/CodexUsage.entitlements
     settings:

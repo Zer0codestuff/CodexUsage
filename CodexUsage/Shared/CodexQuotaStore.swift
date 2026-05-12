@@ -3,15 +3,19 @@ import Foundation
 public final class CodexQuotaStore {
     public static let appGroupID = "group.com.zer0.codexusage"
     private static let snapshotKey = "codexQuotaSnapshot"
+    private static let snapshotFileName = "snapshot.json"
 
-    private let defaults: UserDefaults
+    private let defaults: UserDefaults?
+    private let sharedSnapshotURL: URL?
     private let fallbackURL: URL
 
     public init(
         defaults: UserDefaults? = UserDefaults(suiteName: CodexQuotaStore.appGroupID),
+        sharedContainerURL: URL? = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: CodexQuotaStore.appGroupID),
         fallbackURL: URL = CodexQuotaStore.defaultFallbackURL()
     ) {
-        self.defaults = defaults ?? .standard
+        self.defaults = defaults
+        self.sharedSnapshotURL = sharedContainerURL?.appendingPathComponent(Self.snapshotFileName, isDirectory: false)
         self.fallbackURL = fallbackURL
     }
 
@@ -23,8 +27,18 @@ public final class CodexQuotaStore {
             .appendingPathComponent("snapshot.json", isDirectory: false)
     }
 
+    public var isAppGroupAvailable: Bool {
+        defaults != nil || sharedSnapshotURL != nil
+    }
+
     public func loadSnapshot() -> CodexQuotaSnapshot? {
-        if let data = defaults.data(forKey: Self.snapshotKey),
+        if let data = defaults?.data(forKey: Self.snapshotKey),
+           let snapshot = try? JSONDecoder().decode(CodexQuotaSnapshot.self, from: data) {
+            return snapshot
+        }
+
+        if let sharedSnapshotURL,
+           let data = try? Data(contentsOf: sharedSnapshotURL),
            let snapshot = try? JSONDecoder().decode(CodexQuotaSnapshot.self, from: data) {
             return snapshot
         }
@@ -35,15 +49,26 @@ public final class CodexQuotaStore {
 
     public func saveSnapshot(_ snapshot: CodexQuotaSnapshot) throws {
         let data = try JSONEncoder().encode(snapshot)
-        defaults.set(data, forKey: Self.snapshotKey)
+        defaults?.set(data, forKey: Self.snapshotKey)
 
-        let directory = fallbackURL.deletingLastPathComponent()
+        if let sharedSnapshotURL {
+            try write(data, to: sharedSnapshotURL)
+        }
+
+        try write(data, to: fallbackURL)
+    }
+
+    private func write(_ data: Data, to url: URL) throws {
+        let directory = url.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        try data.write(to: fallbackURL, options: [.atomic])
+        try data.write(to: url, options: [.atomic])
     }
 
     public func clearSnapshot() {
-        defaults.removeObject(forKey: Self.snapshotKey)
+        defaults?.removeObject(forKey: Self.snapshotKey)
+        if let sharedSnapshotURL {
+            try? FileManager.default.removeItem(at: sharedSnapshotURL)
+        }
         try? FileManager.default.removeItem(at: fallbackURL)
     }
 }

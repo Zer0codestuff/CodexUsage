@@ -31,7 +31,9 @@ public enum CodexQuotaParser {
         guard let sessionString = string(1), let sessionPercent = Int(sessionString),
               let sessionResetString = string(2),
               let weeklyString = string(3), let weeklyPercent = Int(weeklyString),
-              let weeklyResetString = string(4) else {
+              let weeklyResetString = string(4),
+              (0...100).contains(sessionPercent),
+              (0...100).contains(weeklyPercent) else {
             throw CodexQuotaParserError.malformedOutput(trimmed)
         }
 
@@ -63,6 +65,10 @@ public enum CodexQuotaParser {
         decoder.dateDecodingStrategy = .iso8601
         do {
             let decoded = try decoder.decode(JSONSnapshot.self, from: data)
+            guard (0...100).contains(decoded.sessionPercent),
+                  (0...100).contains(decoded.weeklyPercent) else {
+                throw CodexQuotaParserError.malformedOutput(rawOutput)
+            }
             return CodexQuotaSnapshot(
                 sessionPercent: decoded.sessionPercent,
                 weeklyPercent: decoded.weeklyPercent,

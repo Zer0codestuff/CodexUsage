@@ -22,7 +22,6 @@
 		492DCCE4C53D3B2D467A1E21 /* ProviderCommandResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D8546874ADBE2F3B1512AD /* ProviderCommandResolver.swift */; };
 		4FB46DAFC0E51CF26CD93C6D /* ResetDateResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE278FB411A8A22101BD7030 /* ResetDateResolver.swift */; };
 		4FCCDCB7BADD1714AA0BA126 /* CodexQuotaSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5200F2F1832C57D72DE0CDD8 /* CodexQuotaSnapshot.swift */; };
-		51B7AB20292F299F197A8D46 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = "TEMP_097A5668-935B-4D42-AC5A-D65E93146603" /* Assets.xcassets */; };
 		520F67B9FC2BD594315A8FE3 /* RelativeResetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A2ADAEA6166ADC44E1FBEF /* RelativeResetFormatter.swift */; };
 		52CD7CE9F98800C63FA87DA0 /* CodexUsageApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 467BF9B04593D291F69B21E8 /* CodexUsageApp.swift */; };
 		61A844CBC2E5A86C33580B8E /* ShellQuotaProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EADA0FCAFFD8F6E827ECB76 /* ShellQuotaProvider.swift */; };
@@ -37,6 +36,7 @@
 		9C5232700D58F4ED6482C353 /* CodexUsageWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E392DC4BB122E03C64432159 /* CodexUsageWidgetView.swift */; };
 		A077F29FF06BAF08E4DD49E8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE89FD5FBC8EC8D4AF9C39A5 /* SettingsView.swift */; };
 		A2A968A42554571B03907B30 /* ResetDateResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE278FB411A8A22101BD7030 /* ResetDateResolver.swift */; };
+		AA0713C8F472C439CD945B0D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D32B35C04823A024F5494BE /* Assets.xcassets */; };
 		B2C77E0C768431E68CED9AE3 /* QuotaProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC9F69F5755298AA16E4C7AD /* QuotaProvider.swift */; };
 		BD8973AA21BCD0F75A159A3E /* CodexUsageWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7533E0E6B4160CCBBC49D2A2 /* CodexUsageWidget.swift */; };
 		C2CCBB06FBA26577C88BD1D9 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D1B2274CE76368D72309A79 /* OnboardingView.swift */; };
@@ -98,6 +98,7 @@
 		6E1758FFD2BF326D7176470D /* CodexUsage.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CodexUsage.entitlements; sourceTree = "<group>"; };
 		7533E0E6B4160CCBBC49D2A2 /* CodexUsageWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexUsageWidget.swift; sourceTree = "<group>"; };
 		84D8546874ADBE2F3B1512AD /* ProviderCommandResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderCommandResolver.swift; sourceTree = "<group>"; };
+		8D32B35C04823A024F5494BE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9E75548F7DE3F9C46A2CA1B6 /* CodexQuotaRefresher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexQuotaRefresher.swift; sourceTree = "<group>"; };
 		A052594993112FF876F5FAF2 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		A98E08F7F102EA0D9CDCC94F /* CodexUsageWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CodexUsageWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -111,7 +112,6 @@
 		EE89FD5FBC8EC8D4AF9C39A5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		F5A2ADAEA6166ADC44E1FBEF /* RelativeResetFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelativeResetFormatter.swift; sourceTree = "<group>"; };
 		FA3DB677313355B80CA0F2B5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		"TEMP_097A5668-935B-4D42-AC5A-D65E93146603" /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -136,6 +136,7 @@
 				0BDE6402EB79CD9981F92671 /* Info.plist */,
 				F53FAC231296F304D012FEF2 /* AppState */,
 				671ACA1B94FF10E12788D524 /* Providers */,
+				C95664CE19DF34ACC63DA451 /* Resources */,
 				FB73C3A71591D20D0B83B043 /* Shared */,
 				C56BD08EE9729F4FDBACF196 /* Views */,
 			);
@@ -219,6 +220,14 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		C95664CE19DF34ACC63DA451 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8D32B35C04823A024F5494BE /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		F53FAC231296F304D012FEF2 /* AppState */ = {
 			isa = PBXGroup;
 			children = (
@@ -238,14 +247,6 @@
 				EE278FB411A8A22101BD7030 /* ResetDateResolver.swift */,
 			);
 			path = Shared;
-			sourceTree = "<group>";
-		};
-		"TEMP_BEEC3BB9-FAAC-4AA4-9648-FC25F2837C60" /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				"TEMP_097A5668-935B-4D42-AC5A-D65E93146603" /* Assets.xcassets */,
-			);
-			path = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -364,7 +365,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				51B7AB20292F299F197A8D46 /* Assets.xcassets in Resources */,
+				AA0713C8F472C439CD945B0D /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

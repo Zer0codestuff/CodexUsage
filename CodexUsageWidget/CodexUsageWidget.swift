@@ -37,6 +37,6 @@ struct CodexUsageWidget: Widget {
         }
         .configurationDisplayName("Codex Usage")
         .description("Track Codex quota usage.")
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }

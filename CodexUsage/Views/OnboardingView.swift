@@ -5,10 +5,11 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("No quota data yet")
                 .font(.headline)
+                .foregroundStyle(.white)
             Text("Refresh to read ~/.hermes/scripts/codex-quota.py, or configure a custom provider command in Settings.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(red: 0.60, green: 0.64, blue: 0.78))
         }
         .padding()
-        .background(.quaternary, in: RoundedRectangle(cornerRadius: 16))
+        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16))
     }
 }

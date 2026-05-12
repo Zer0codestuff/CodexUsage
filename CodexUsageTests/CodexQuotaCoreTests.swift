@@ -39,6 +39,16 @@ final class CodexQuotaCoreTests: XCTestCase {
         ))
     }
 
+    func testRejectsOutOfRangePercentages() {
+        XCTAssertThrowsError(try CodexQuotaParser.parse(
+            "Codex quota: session 101% (reset 05-12 12:07); weekly 78% (reset 05-15 19:44)",
+            now: Date(),
+            calendar: Calendar(identifier: .gregorian),
+            timeZone: TimeZone.current,
+            providerName: "Test"
+        ))
+    }
+
     func testResetDateResolverUsesCurrentYear() throws {
         var calendar = Calendar(identifier: .gregorian)
         let timeZone = TimeZone(secondsFromGMT: 7200)!
@@ -65,7 +75,7 @@ final class CodexQuotaCoreTests: XCTestCase {
         let fallback = FileManager.default.temporaryDirectory
             .appendingPathComponent("CodexUsageTests-\(UUID().uuidString)")
             .appendingPathComponent("snapshot.json")
-        let store = CodexQuotaStore(defaults: defaults, fallbackURL: fallback)
+        let store = CodexQuotaStore(defaults: defaults, sharedContainerURL: nil, fallbackURL: fallback)
         store.clearSnapshot()
 
         let snapshot = CodexQuotaSnapshot.sample

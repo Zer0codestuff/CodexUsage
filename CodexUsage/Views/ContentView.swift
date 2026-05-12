@@ -10,6 +10,12 @@ struct ContentView: View {
             SettingsView(viewModel: viewModel)
                 .tabItem { Label("Settings", systemImage: "gear") }
         }
+        .task {
+            viewModel.startPeriodicRefresh()
+        }
+        .onOpenURL { url in
+            Task { await viewModel.handleOpenURL(url) }
+        }
     }
 }
 

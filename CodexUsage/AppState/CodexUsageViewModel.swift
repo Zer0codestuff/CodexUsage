@@ -15,4 +15,13 @@ final class CodexUsageViewModel: ObservableObject {
     func saveCustomProviderCommand() {
         resolver.setCustomProviderCommand(customProviderCommand.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : customProviderCommand)
     }
+
+    func startPeriodicRefresh() {
+        refresher.startPeriodicRefresh()
+    }
+
+    func handleOpenURL(_ url: URL) async {
+        guard url.scheme == "codexusage" else { return }
+        await refresher.refreshNow()
+    }
 }
