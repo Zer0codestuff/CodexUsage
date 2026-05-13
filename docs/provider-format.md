@@ -1,6 +1,6 @@
 # Provider Format
 
-Codex Usage supports provider commands that print quota information to stdout. It can render Codex and Claude Code with distinct widget themes, but both providers normalize into the same snapshot shape.
+AI Usage Tracker supports provider commands that print quota information to stdout. It can render Codex and Claude Code with distinct widget themes, but both providers normalize into the same snapshot shape.
 
 ## Primary supported text output
 
@@ -18,14 +18,25 @@ Parsed fields:
 
 ## Default providers
 
-The app resolves default providers from the current home directory:
+Scripts live under the current user’s Application Support folder for this app:
 
 ```text
-~/.hermes/scripts/codex-quota.py
-~/.hermes/scripts/claude-quota.py
+~/Library/Application Support/AIUsageTracker/codex-quota.py
+~/Library/Application Support/AIUsageTracker/codex-quota.sh
+~/Library/Application Support/AIUsageTracker/codex-quota
 ```
 
-For Claude Code, if `~/.hermes/scripts/claude-quota.py` is not present, the app attempts `ccusage --json` through the shell. If that JSON shape differs from the fields below, use a small wrapper script or a custom provider command.
+The app picks the **first readable file** in that order for **Codex**. If none exist, it also checks for an executable `codex-quota` on `PATH` (including common Homebrew locations).
+
+For **Claude Code**, it checks:
+
+```text
+~/Library/Application Support/AIUsageTracker/claude-quota.py
+~/Library/Application Support/AIUsageTracker/claude-quota.sh
+~/Library/Application Support/AIUsageTracker/claude-quota
+```
+
+If none exist, it checks for `claude-quota` on `PATH`, then runs **`ccusage --json`** through `/bin/zsh` when `ccusage` is installed. If that JSON shape differs from the fields below, use a small wrapper script or a custom provider command.
 
 No absolute `/Users/...` path is hardcoded.
 

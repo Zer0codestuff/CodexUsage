@@ -1,4 +1,4 @@
-name: CodexUsage
+name: AIUsageTracker
 options:
   bundleIdPrefix: com.zer0
   deploymentTarget:
@@ -10,8 +10,8 @@ settings:
     ALWAYS_SEARCH_USER_PATHS: NO
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
-    CURRENT_PROJECT_VERSION: 1
-    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 4
+    MARKETING_VERSION: 0.3.0
   configs:
     Debug:
       ONLY_ACTIVE_ARCH: YES
@@ -21,57 +21,58 @@ settings:
       ONLY_ACTIVE_ARCH: NO
 packages: {}
 targets:
-  CodexUsage:
+  AIUsageTracker:
     type: application
     platform: macOS
     sources:
-      - path: CodexUsage
+      - path: AIUsageTracker
     entitlements:
-      path: CodexUsage/CodexUsage.entitlements
+      path: AIUsageTracker/AIUsageTracker.entitlements
     settings:
       base:
-        PRODUCT_NAME: CodexUsage
-        PRODUCT_BUNDLE_IDENTIFIER: com.zer0.codexusage
-        INFOPLIST_FILE: CodexUsage/Info.plist
+        PRODUCT_NAME: AIUsageTracker
+        PRODUCT_BUNDLE_IDENTIFIER: com.zer0.aiusagetracker
+        INFOPLIST_FILE: AIUsageTracker/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     dependencies:
-      - target: CodexUsageWidget
+      - target: AIUsageTrackerWidget
         embed: true
-  CodexUsageWidget:
+  AIUsageTrackerWidget:
     type: app-extension
     platform: macOS
     sources:
-      - path: CodexUsageWidget
-      - path: CodexUsage/Shared
+      - path: AIUsageTrackerWidget
+      - path: AIUsageTracker/Shared
     entitlements:
-      path: CodexUsageWidget/CodexUsageWidget.entitlements
+      path: AIUsageTrackerWidget/AIUsageTrackerWidget.entitlements
     settings:
       base:
-        PRODUCT_NAME: CodexUsageWidget
-        PRODUCT_BUNDLE_IDENTIFIER: com.zer0.codexusage.widget
-        INFOPLIST_FILE: CodexUsageWidget/Info.plist
+        PRODUCT_NAME: AIUsageTrackerWidget
+        PRODUCT_BUNDLE_IDENTIFIER: com.zer0.aiusagetracker.widget
+        INFOPLIST_FILE: AIUsageTrackerWidget/Info.plist
         SKIP_INSTALL: YES
         ENABLE_APP_SANDBOX: YES
-  CodexUsageTests:
+  AIUsageTrackerTests:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - path: CodexUsageTests
-      - path: CodexUsage/Shared
-      - path: CodexUsage/Providers
+      - path: AIUsageTrackerTests
+      - path: AIUsageTracker/Shared
+      - path: AIUsageTracker/Providers
     settings:
       base:
-        PRODUCT_NAME: CodexUsageTests
-        PRODUCT_BUNDLE_IDENTIFIER: com.zer0.codexusage.tests
+        PRODUCT_NAME: AIUsageTrackerTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.zer0.aiusagetracker.tests
         GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AIUsageTracker.app/Contents/MacOS/AIUsageTracker"
     dependencies:
-      - target: CodexUsage
+      - target: AIUsageTracker
 schemes:
-  CodexUsage:
+  AIUsageTracker:
     build:
       targets:
-        CodexUsage: all
-        CodexUsageWidget: all
+        AIUsageTracker: all
+        AIUsageTrackerWidget: all
     test:
       targets:
-        - CodexUsageTests
+        - AIUsageTrackerTests

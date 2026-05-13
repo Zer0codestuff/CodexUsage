@@ -1,4 +1,4 @@
-# Conversazione export — Codex Usage macOS App + Widget
+# Conversazione export — AI Usage Tracker macOS App + Widget
 
 Data export: 2026-05-12 19:16 CEST
 
@@ -14,7 +14,7 @@ L'app doveva essere:
 - universale, quindi funzionante su qualunque Mac compatibile;
 - non legata a path hardcoded del Mac corrente;
 - dotata di widget desktop/Notification Center;
-- capace di leggere la quota Codex dallo script locale Hermes/Codex quando presente;
+- capace di leggere la quota Codex da uno script locale quando presente;
 - progettata in modo che il widget mostri snapshot già salvati, invece di eseguire comandi shell direttamente.
 
 ## Prima spiegazione: come funzionano i widget macOS
@@ -80,7 +80,7 @@ Questo perché WidgetKit su macOS non è pensato per aggiornamenti realtime o pe
 La fonte dati predefinita individuata è lo script locale:
 
 ```text
-~/.hermes/scripts/codex-quota.py
+~/Library/Application Support/AIUsageTracker/codex-quota.py
 ```
 
 Output atteso:
@@ -108,7 +108,7 @@ Questi valori sono solo stato operativo e non contengono segreti.
 È stato creato un piano autonomo dettagliato per lo sviluppo dell'app e del widget, salvato in:
 
 ```text
-/Users/gabrielemonni/.hermes/plans/2026-05-12-codex-usage-universal-macos-widget.md
+(planning notes — historical path omitted)
 ```
 
 Il piano prevedeva:
@@ -169,7 +169,7 @@ xcodebuild -runFirstLaunch
 È stato creato il repository:
 
 ```text
-/Users/gabrielemonni/Developer/CodexUsage
+/Users/gabrielemonni/Developer/AIUsageTracker
 ```
 
 È stato usato XcodeGen per generare il progetto Xcode. Poiché Homebrew inizialmente era bloccato dalla licenza Xcode, XcodeGen è stato installato localmente scaricando il binario release GitHub in:
@@ -181,7 +181,7 @@ xcodebuild -runFirstLaunch
 Il progetto generato è:
 
 ```text
-/Users/gabrielemonni/Developer/CodexUsage/CodexUsage.xcodeproj
+/Users/gabrielemonni/Developer/AIUsageTracker/AIUsageTracker.xcodeproj
 ```
 
 ## Struttura progetto creata
@@ -189,13 +189,13 @@ Il progetto generato è:
 File e cartelle principali:
 
 ```text
-CodexUsage/
-  CodexUsageApp.swift
+AIUsageTracker/
+  AIUsageTrackerApp.swift
   Info.plist
-  CodexUsage.entitlements
+  AIUsageTracker.entitlements
   AppState/
     CodexQuotaRefresher.swift
-    CodexUsageViewModel.swift
+    AIUsageTrackerViewModel.swift
   Providers/
     ProviderCommandResolver.swift
     QuotaProvider.swift
@@ -212,20 +212,20 @@ CodexUsage/
     OnboardingView.swift
     SettingsView.swift
 
-CodexUsageWidget/
-  CodexUsageWidget.swift
+AIUsageTrackerWidget/
+  AIUsageTrackerWidget.swift
   Info.plist
-  CodexUsageWidget.entitlements
+  AIUsageTrackerWidget.entitlements
   Theme/
-    CodexUsageTheme.swift
+    AIUsageTrackerTheme.swift
   Views/
-    CodexUsageWidgetView.swift
+    AIUsageTrackerWidgetView.swift
     FooterStatusView.swift
     PixelBotIcon.swift
     QuotaCardView.swift
     QuotaProgressBar.swift
 
-CodexUsageTests/
+AIUsageTrackerTests/
   CodexQuotaCoreTests.swift
 
 docs/
@@ -292,7 +292,7 @@ quindi non usa path hardcoded come `/Users/gabrielemonni`.
 Default provider:
 
 ```text
-~/.hermes/scripts/codex-quota.py
+~/Library/Application Support/AIUsageTracker/codex-quota.py
 ```
 
 È stata prevista anche una configurazione custom per provider alternativi.
@@ -308,13 +308,13 @@ Default provider:
 1. App Group UserDefaults:
 
 ```text
-group.com.zer0.codexusage
+group.com.zer0.aiusagetracker
 ```
 
 2. Fallback locale file-based:
 
 ```text
-~/Library/Application Support/CodexUsage/snapshot.json
+~/Library/Application Support/AIUsageTracker/snapshot.json
 ```
 
 Il fallback è stato aggiunto perché senza una firma Apple Developer reale l'App Group può non essere pienamente attivo nelle build locali firmate ad-hoc.
@@ -388,7 +388,7 @@ Risoluzione:
 Errore iniziale:
 
 ```text
-Unable to resolve Swift module dependency to a compatible module: 'CodexUsage'
+Unable to resolve Swift module dependency to a compatible module: 'AIUsageTracker'
 module built without '-enable-testing'
 ```
 
@@ -415,7 +415,7 @@ Così i test locali sono veloci su architettura corrente, mentre Release produce
 Comando:
 
 ```bash
-xcodebuild test -scheme CodexUsage -destination 'platform=macOS,arch=arm64'
+xcodebuild test -scheme AIUsageTracker -destination 'platform=macOS,arch=arm64'
 ```
 
 Risultato:
@@ -430,7 +430,7 @@ Executed 7 tests, with 0 failures
 Comando:
 
 ```bash
-xcodebuild build -scheme CodexUsage -configuration Release -destination 'generic/platform=macOS'
+xcodebuild build -scheme AIUsageTracker -configuration Release -destination 'generic/platform=macOS'
 ```
 
 Risultato:
@@ -444,7 +444,7 @@ Risultato:
 Comando:
 
 ```bash
-lipo -info ~/Library/Developer/Xcode/DerivedData/CodexUsage-*/Build/Products/Release/CodexUsage.app/Contents/MacOS/CodexUsage
+lipo -info ~/Library/Developer/Xcode/DerivedData/AIUsageTracker-*/Build/Products/Release/AIUsageTracker.app/Contents/MacOS/AIUsageTracker
 ```
 
 Risultato:
@@ -460,23 +460,23 @@ Quindi l'app Release è universale per Intel e Apple Silicon.
 È stata avviata l'app buildata localmente ed è stato catturato uno screenshot:
 
 ```text
-/tmp/codexusage-app.png
+/tmp/aiusagetracker-app.png
 ```
 
-Lo screenshot mostrava l'app Codex Usage aperta con la dashboard.
+Lo screenshot mostrava l'app AI Usage Tracker aperta con la dashboard.
 
 ## Commit Git
 
 È stato inizializzato un repository Git in:
 
 ```text
-/Users/gabrielemonni/Developer/CodexUsage
+/Users/gabrielemonni/Developer/AIUsageTracker
 ```
 
 Commit creato:
 
 ```text
-c1c5c1e Initial Codex Usage macOS app and widget
+c1c5c1e Initial AI Usage Tracker macOS app and widget
 ```
 
 ## Stato finale al momento dell'export
@@ -513,42 +513,42 @@ Da fare in una fase successiva:
 Aprire progetto:
 
 ```bash
-open /Users/gabrielemonni/Developer/CodexUsage/CodexUsage.xcodeproj
+open /Users/gabrielemonni/Developer/AIUsageTracker/AIUsageTracker.xcodeproj
 ```
 
 Rigenerare progetto:
 
 ```bash
-cd /Users/gabrielemonni/Developer/CodexUsage
+cd /Users/gabrielemonni/Developer/AIUsageTracker
 ~/.local/bin/xcodegen generate
 ```
 
 Eseguire test:
 
 ```bash
-cd /Users/gabrielemonni/Developer/CodexUsage
-xcodebuild test -scheme CodexUsage -destination 'platform=macOS,arch=arm64'
+cd /Users/gabrielemonni/Developer/AIUsageTracker
+xcodebuild test -scheme AIUsageTracker -destination 'platform=macOS,arch=arm64'
 ```
 
 Build Release universale:
 
 ```bash
-cd /Users/gabrielemonni/Developer/CodexUsage
-xcodebuild build -scheme CodexUsage -configuration Release -destination 'generic/platform=macOS'
+cd /Users/gabrielemonni/Developer/AIUsageTracker
+xcodebuild build -scheme AIUsageTracker -configuration Release -destination 'generic/platform=macOS'
 ```
 
 Verificare architetture:
 
 ```bash
-lipo -info ~/Library/Developer/Xcode/DerivedData/CodexUsage-*/Build/Products/Release/CodexUsage.app/Contents/MacOS/CodexUsage
+lipo -info ~/Library/Developer/Xcode/DerivedData/AIUsageTracker-*/Build/Products/Release/AIUsageTracker.app/Contents/MacOS/AIUsageTracker
 ```
 
 Leggere quota Codex corrente:
 
 ```bash
-~/.hermes/scripts/codex-quota.py
+~/Library/Application Support/AIUsageTracker/codex-quota.py
 ```
 
 ## Riassunto breve
 
-È stata progettata e realizzata una prima versione MVP di una app macOS universale chiamata **Codex Usage**, con widget WidgetKit, per visualizzare la quota Codex in una dashboard scura. Il progetto è buildabile, testato, committato in Git e pronto per la fase successiva di firma Apple Developer, test widget reale e polish visuale.
+È stata progettata e realizzata una prima versione MVP di una app macOS universale chiamata **AI Usage Tracker**, con widget WidgetKit, per visualizzare la quota Codex in una dashboard scura. Il progetto è buildabile, testato, committato in Git e pronto per la fase successiva di firma Apple Developer, test widget reale e polish visuale.

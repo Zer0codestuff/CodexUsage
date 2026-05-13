@@ -1,0 +1,588 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		082774370AE27631501EB1CC /* CodexQuotaParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F977567BB4F9BAF9BA7FF1ED /* CodexQuotaParser.swift */; };
+		0E26BE36E618600ADA43F228 /* ProviderCommandResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FD4A18120DEEBB14E6B5F8 /* ProviderCommandResolver.swift */; };
+		177DE6D77A4F644C40C5AA08 /* FooterStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A842D58B3767110BD6F801A /* FooterStatusView.swift */; };
+		179D1B76D909B53A595DF314 /* QuotaProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9EE7A5351169EC5C97E48EC /* QuotaProgressBar.swift */; };
+		1D18D6D32A774931C1E24DC6 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73C44CD586705C6FCA1B1B1 /* OnboardingView.swift */; };
+		1FF17CE4051F9D0735BA8C67 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60BC2878432ED704668CDDA3 /* DashboardView.swift */; };
+		2638670B460A13FFB6644B71 /* AIUsageTrackerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C51E10127B16415EC9A485F1 /* AIUsageTrackerWidget.swift */; };
+		270415C426AD0D7EEDF76AF5 /* ShellQuotaProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B14B5CDF15D7F2847AF5BA /* ShellQuotaProvider.swift */; };
+		2AB0D8CE30F3D49006025204 /* CodexQuotaParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F977567BB4F9BAF9BA7FF1ED /* CodexQuotaParser.swift */; };
+		358856AA5DF1209A8C5885B8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42B08DBDB037C03F88A49AB5 /* SettingsView.swift */; };
+		3642E0610B6D36FE963631E2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0B1F4D4AD0061F8BA38EB64C /* Assets.xcassets */; };
+		3D22741F1C499D0BE0A74226 /* QuotaProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD45E15F8F759D24F84EF10 /* QuotaProvider.swift */; };
+		41B84AB1895FF5126913912E /* QuotaCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F44B516095A61C5F4CCD12A6 /* QuotaCardView.swift */; };
+		45D63B52E42320F808EBD8C6 /* CodexQuotaSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A0BE363B2A410D7930DCE8 /* CodexQuotaSnapshot.swift */; };
+		53B11F082369C504F40759C8 /* RelativeResetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F06F3CDC444038ED1790F10 /* RelativeResetFormatter.swift */; };
+		61965E6F091052EAD8EC219C /* ResetDateResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AF01A3E6A72E50DB7B15B6C /* ResetDateResolver.swift */; };
+		67CF763C01DF9B286886F32E /* CodexQuotaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15B19390C20928CFA149FFEB /* CodexQuotaStore.swift */; };
+		6E290DE0F1BE11EBA997A3E7 /* CodexQuotaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15B19390C20928CFA149FFEB /* CodexQuotaStore.swift */; };
+		733880488742A77D89E94A62 /* RelativeResetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F06F3CDC444038ED1790F10 /* RelativeResetFormatter.swift */; };
+		87DDE244DE8B5F833E24BD53 /* QuotaProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD45E15F8F759D24F84EF10 /* QuotaProvider.swift */; };
+		89733C76B499DE3AFB3875EF /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4459BB8DDD50F59CE44C067C /* ContentView.swift */; };
+		9F5EF970A7A11C06F5A2D03B /* AIUsageTrackerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6C5C7C1214563D4EA996409 /* AIUsageTrackerViewModel.swift */; };
+		A01C32BD2285C726CFCB0835 /* CodexQuotaSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A0BE363B2A410D7930DCE8 /* CodexQuotaSnapshot.swift */; };
+		AB232A4D597557645F96125C /* AIUsageTrackerCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF4E09DEB436929F64302E75 /* AIUsageTrackerCoreTests.swift */; };
+		AEB3B56F643F5EE01F2B309E /* CodexQuotaSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A0BE363B2A410D7930DCE8 /* CodexQuotaSnapshot.swift */; };
+		B8BF15426DCD6DB9FA08E7F2 /* AIUsageTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A82E41D2A649EC3D4322278 /* AIUsageTrackerApp.swift */; };
+		BC1E2F389295B91E87B03F35 /* ResetDateResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AF01A3E6A72E50DB7B15B6C /* ResetDateResolver.swift */; };
+		BEE47918CC878B199AB7C5E8 /* AIUsageTrackerTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9152CC452E57FA359953852 /* AIUsageTrackerTheme.swift */; };
+		C164659440E60BC9B08798DC /* RelativeResetFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F06F3CDC444038ED1790F10 /* RelativeResetFormatter.swift */; };
+		C664703635BEFF407E3C63D6 /* AIUsageTrackerWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6513D1466D4C4B16F05FB681 /* AIUsageTrackerWidgetView.swift */; };
+		C8D44E926CA66E61549BD86B /* AIUsageTrackerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E2E657B0330F12E6E755E82D /* AIUsageTrackerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C91C78C3614F652EA52172EC /* CodexQuotaRefresher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79B6B0564BD8596A99AFF4DF /* CodexQuotaRefresher.swift */; };
+		CD57A5793329B72A1CA9EE1E /* ShellQuotaProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B14B5CDF15D7F2847AF5BA /* ShellQuotaProvider.swift */; };
+		E60CD1FE498603CBBFCCD6CB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 445AE8F46030C89F564E0C3F /* Assets.xcassets */; };
+		EA02BB7AC601E1A38C4C45BB /* CodexQuotaStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15B19390C20928CFA149FFEB /* CodexQuotaStore.swift */; };
+		EE0695D1FCCEE1D1C3697865 /* CodexQuotaParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F977567BB4F9BAF9BA7FF1ED /* CodexQuotaParser.swift */; };
+		EF9DEEF60761D57A8C547E95 /* ProviderCommandResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75FD4A18120DEEBB14E6B5F8 /* ProviderCommandResolver.swift */; };
+		F6B3DC054CE5E49D308DE18E /* ResetDateResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AF01A3E6A72E50DB7B15B6C /* ResetDateResolver.swift */; };
+		FD23A16202821BDD9A83C363 /* PixelBotIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A362B01113C2B96A255BD2C /* PixelBotIcon.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C7E522D9739E33D82ADB1F50 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5A2EB5FBC05BB3BD5DFD57E5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D431A8215EDAECCDD3998383;
+			remoteInfo = AIUsageTracker;
+		};
+		C8346A897FAACDA5DB4956E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5A2EB5FBC05BB3BD5DFD57E5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F51D22AE147B5975C6B4A230;
+			remoteInfo = AIUsageTrackerWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D9E3C335E31618D1E442BC3F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C8D44E926CA66E61549BD86B /* AIUsageTrackerWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0A842D58B3767110BD6F801A /* FooterStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FooterStatusView.swift; sourceTree = "<group>"; };
+		0B1F4D4AD0061F8BA38EB64C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0F439C38218ED52934E60F9E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		15B19390C20928CFA149FFEB /* CodexQuotaStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexQuotaStore.swift; sourceTree = "<group>"; };
+		177775BCADB0366E43DA0FCF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		19A0BE363B2A410D7930DCE8 /* CodexQuotaSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexQuotaSnapshot.swift; sourceTree = "<group>"; };
+		2A362B01113C2B96A255BD2C /* PixelBotIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelBotIcon.swift; sourceTree = "<group>"; };
+		2A82E41D2A649EC3D4322278 /* AIUsageTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIUsageTrackerApp.swift; sourceTree = "<group>"; };
+		32DADE2E912D90D01190C629 /* AIUsageTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AIUsageTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3F06F3CDC444038ED1790F10 /* RelativeResetFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelativeResetFormatter.swift; sourceTree = "<group>"; };
+		42B08DBDB037C03F88A49AB5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4459BB8DDD50F59CE44C067C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		445AE8F46030C89F564E0C3F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		49C2B1AAE5B30090B0BA2C24 /* AIUsageTrackerWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AIUsageTrackerWidget.entitlements; sourceTree = "<group>"; };
+		5C479918F83630BCA4EC3597 /* AIUsageTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AIUsageTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		60BC2878432ED704668CDDA3 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		6513D1466D4C4B16F05FB681 /* AIUsageTrackerWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIUsageTrackerWidgetView.swift; sourceTree = "<group>"; };
+		6AF01A3E6A72E50DB7B15B6C /* ResetDateResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetDateResolver.swift; sourceTree = "<group>"; };
+		75FD4A18120DEEBB14E6B5F8 /* ProviderCommandResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderCommandResolver.swift; sourceTree = "<group>"; };
+		79B6B0564BD8596A99AFF4DF /* CodexQuotaRefresher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexQuotaRefresher.swift; sourceTree = "<group>"; };
+		A6C5C7C1214563D4EA996409 /* AIUsageTrackerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIUsageTrackerViewModel.swift; sourceTree = "<group>"; };
+		B73C44CD586705C6FCA1B1B1 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		B9EE7A5351169EC5C97E48EC /* QuotaProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaProgressBar.swift; sourceTree = "<group>"; };
+		C51E10127B16415EC9A485F1 /* AIUsageTrackerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIUsageTrackerWidget.swift; sourceTree = "<group>"; };
+		DDD45E15F8F759D24F84EF10 /* QuotaProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaProvider.swift; sourceTree = "<group>"; };
+		E2E657B0330F12E6E755E82D /* AIUsageTrackerWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AIUsageTrackerWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E9152CC452E57FA359953852 /* AIUsageTrackerTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIUsageTrackerTheme.swift; sourceTree = "<group>"; };
+		EF4E09DEB436929F64302E75 /* AIUsageTrackerCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIUsageTrackerCoreTests.swift; sourceTree = "<group>"; };
+		F1B14B5CDF15D7F2847AF5BA /* ShellQuotaProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellQuotaProvider.swift; sourceTree = "<group>"; };
+		F44B516095A61C5F4CCD12A6 /* QuotaCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaCardView.swift; sourceTree = "<group>"; };
+		F977567BB4F9BAF9BA7FF1ED /* CodexQuotaParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexQuotaParser.swift; sourceTree = "<group>"; };
+		FB0E19A37A580B19B893D284 /* AIUsageTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AIUsageTracker.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0938BE90FBD4C5E9FC3E7261 = {
+			isa = PBXGroup;
+			children = (
+				942CF45A2BAB557BA6233211 /* AIUsageTracker */,
+				70FAFD8C74A6E0BD2833254B /* AIUsageTrackerTests */,
+				5454F34E9D2387371CCEA8C0 /* AIUsageTrackerWidget */,
+				A6F60E52D1BED7EE981FE74E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0BE6F7F6318EE13FBFE5DC0C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4459BB8DDD50F59CE44C067C /* ContentView.swift */,
+				60BC2878432ED704668CDDA3 /* DashboardView.swift */,
+				B73C44CD586705C6FCA1B1B1 /* OnboardingView.swift */,
+				42B08DBDB037C03F88A49AB5 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		2638FC799CC9441FBCAD5006 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6513D1466D4C4B16F05FB681 /* AIUsageTrackerWidgetView.swift */,
+				0A842D58B3767110BD6F801A /* FooterStatusView.swift */,
+				2A362B01113C2B96A255BD2C /* PixelBotIcon.swift */,
+				F44B516095A61C5F4CCD12A6 /* QuotaCardView.swift */,
+				B9EE7A5351169EC5C97E48EC /* QuotaProgressBar.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5454F34E9D2387371CCEA8C0 /* AIUsageTrackerWidget */ = {
+			isa = PBXGroup;
+			children = (
+				49C2B1AAE5B30090B0BA2C24 /* AIUsageTrackerWidget.entitlements */,
+				C51E10127B16415EC9A485F1 /* AIUsageTrackerWidget.swift */,
+				0F439C38218ED52934E60F9E /* Info.plist */,
+				5B359E2E02FFBD7983CAAD1D /* Resources */,
+				68E19D5CE176B1D6D3A74AD6 /* Theme */,
+				2638FC799CC9441FBCAD5006 /* Views */,
+			);
+			path = AIUsageTrackerWidget;
+			sourceTree = "<group>";
+		};
+		5B359E2E02FFBD7983CAAD1D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0B1F4D4AD0061F8BA38EB64C /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		68E19D5CE176B1D6D3A74AD6 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				E9152CC452E57FA359953852 /* AIUsageTrackerTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		70FAFD8C74A6E0BD2833254B /* AIUsageTrackerTests */ = {
+			isa = PBXGroup;
+			children = (
+				EF4E09DEB436929F64302E75 /* AIUsageTrackerCoreTests.swift */,
+			);
+			path = AIUsageTrackerTests;
+			sourceTree = "<group>";
+		};
+		93F71F612BD6A58499DEDF83 /* Providers */ = {
+			isa = PBXGroup;
+			children = (
+				75FD4A18120DEEBB14E6B5F8 /* ProviderCommandResolver.swift */,
+				DDD45E15F8F759D24F84EF10 /* QuotaProvider.swift */,
+				F1B14B5CDF15D7F2847AF5BA /* ShellQuotaProvider.swift */,
+			);
+			path = Providers;
+			sourceTree = "<group>";
+		};
+		942CF45A2BAB557BA6233211 /* AIUsageTracker */ = {
+			isa = PBXGroup;
+			children = (
+				FB0E19A37A580B19B893D284 /* AIUsageTracker.entitlements */,
+				2A82E41D2A649EC3D4322278 /* AIUsageTrackerApp.swift */,
+				177775BCADB0366E43DA0FCF /* Info.plist */,
+				AE6238ADE2D376132F6CB86E /* AppState */,
+				93F71F612BD6A58499DEDF83 /* Providers */,
+				C1EB176E510C82998A6C2ABB /* Resources */,
+				E22DAA1DCCF925C2BA52F5A0 /* Shared */,
+				0BE6F7F6318EE13FBFE5DC0C /* Views */,
+			);
+			path = AIUsageTracker;
+			sourceTree = "<group>";
+		};
+		A6F60E52D1BED7EE981FE74E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				32DADE2E912D90D01190C629 /* AIUsageTracker.app */,
+				5C479918F83630BCA4EC3597 /* AIUsageTrackerTests.xctest */,
+				E2E657B0330F12E6E755E82D /* AIUsageTrackerWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AE6238ADE2D376132F6CB86E /* AppState */ = {
+			isa = PBXGroup;
+			children = (
+				A6C5C7C1214563D4EA996409 /* AIUsageTrackerViewModel.swift */,
+				79B6B0564BD8596A99AFF4DF /* CodexQuotaRefresher.swift */,
+			);
+			path = AppState;
+			sourceTree = "<group>";
+		};
+		C1EB176E510C82998A6C2ABB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				445AE8F46030C89F564E0C3F /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E22DAA1DCCF925C2BA52F5A0 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F977567BB4F9BAF9BA7FF1ED /* CodexQuotaParser.swift */,
+				19A0BE363B2A410D7930DCE8 /* CodexQuotaSnapshot.swift */,
+				15B19390C20928CFA149FFEB /* CodexQuotaStore.swift */,
+				3F06F3CDC444038ED1790F10 /* RelativeResetFormatter.swift */,
+				6AF01A3E6A72E50DB7B15B6C /* ResetDateResolver.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0067952598991B51E51915D7 /* AIUsageTrackerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1E09B91EA562B105FC707678 /* Build configuration list for PBXNativeTarget "AIUsageTrackerTests" */;
+			buildPhases = (
+				9C25E2EE8E4F3E680B662898 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				46062C5658B0F5714A555F24 /* PBXTargetDependency */,
+			);
+			name = AIUsageTrackerTests;
+			packageProductDependencies = (
+			);
+			productName = AIUsageTrackerTests;
+			productReference = 5C479918F83630BCA4EC3597 /* AIUsageTrackerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D431A8215EDAECCDD3998383 /* AIUsageTracker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E853DFEC6D73EB9087421694 /* Build configuration list for PBXNativeTarget "AIUsageTracker" */;
+			buildPhases = (
+				A36D86E625CB5DBBC00124D9 /* Sources */,
+				26BBA8DE0054579B83F205E7 /* Resources */,
+				D9E3C335E31618D1E442BC3F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				443C5723CDB80332254BDB14 /* PBXTargetDependency */,
+			);
+			name = AIUsageTracker;
+			packageProductDependencies = (
+			);
+			productName = AIUsageTracker;
+			productReference = 32DADE2E912D90D01190C629 /* AIUsageTracker.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F51D22AE147B5975C6B4A230 /* AIUsageTrackerWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4344E068F5D674F21DB8769A /* Build configuration list for PBXNativeTarget "AIUsageTrackerWidget" */;
+			buildPhases = (
+				6D13CAE8789ABB201F29DC22 /* Sources */,
+				75542486B0B9C7F546888EF6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AIUsageTrackerWidget;
+			packageProductDependencies = (
+			);
+			productName = AIUsageTrackerWidget;
+			productReference = E2E657B0330F12E6E755E82D /* AIUsageTrackerWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A2EB5FBC05BB3BD5DFD57E5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0067952598991B51E51915D7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					D431A8215EDAECCDD3998383 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F51D22AE147B5975C6B4A230 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 08BE9D0A5DE9CE4AB40958B0 /* Build configuration list for PBXProject "AIUsageTracker" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0938BE90FBD4C5E9FC3E7261;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A6F60E52D1BED7EE981FE74E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D431A8215EDAECCDD3998383 /* AIUsageTracker */,
+				0067952598991B51E51915D7 /* AIUsageTrackerTests */,
+				F51D22AE147B5975C6B4A230 /* AIUsageTrackerWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		26BBA8DE0054579B83F205E7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E60CD1FE498603CBBFCCD6CB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		75542486B0B9C7F546888EF6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3642E0610B6D36FE963631E2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6D13CAE8789ABB201F29DC22 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BEE47918CC878B199AB7C5E8 /* AIUsageTrackerTheme.swift in Sources */,
+				2638670B460A13FFB6644B71 /* AIUsageTrackerWidget.swift in Sources */,
+				C664703635BEFF407E3C63D6 /* AIUsageTrackerWidgetView.swift in Sources */,
+				082774370AE27631501EB1CC /* CodexQuotaParser.swift in Sources */,
+				45D63B52E42320F808EBD8C6 /* CodexQuotaSnapshot.swift in Sources */,
+				67CF763C01DF9B286886F32E /* CodexQuotaStore.swift in Sources */,
+				177DE6D77A4F644C40C5AA08 /* FooterStatusView.swift in Sources */,
+				FD23A16202821BDD9A83C363 /* PixelBotIcon.swift in Sources */,
+				41B84AB1895FF5126913912E /* QuotaCardView.swift in Sources */,
+				179D1B76D909B53A595DF314 /* QuotaProgressBar.swift in Sources */,
+				53B11F082369C504F40759C8 /* RelativeResetFormatter.swift in Sources */,
+				61965E6F091052EAD8EC219C /* ResetDateResolver.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C25E2EE8E4F3E680B662898 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB232A4D597557645F96125C /* AIUsageTrackerCoreTests.swift in Sources */,
+				EE0695D1FCCEE1D1C3697865 /* CodexQuotaParser.swift in Sources */,
+				A01C32BD2285C726CFCB0835 /* CodexQuotaSnapshot.swift in Sources */,
+				EA02BB7AC601E1A38C4C45BB /* CodexQuotaStore.swift in Sources */,
+				0E26BE36E618600ADA43F228 /* ProviderCommandResolver.swift in Sources */,
+				3D22741F1C499D0BE0A74226 /* QuotaProvider.swift in Sources */,
+				733880488742A77D89E94A62 /* RelativeResetFormatter.swift in Sources */,
+				F6B3DC054CE5E49D308DE18E /* ResetDateResolver.swift in Sources */,
+				270415C426AD0D7EEDF76AF5 /* ShellQuotaProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A36D86E625CB5DBBC00124D9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8BF15426DCD6DB9FA08E7F2 /* AIUsageTrackerApp.swift in Sources */,
+				9F5EF970A7A11C06F5A2D03B /* AIUsageTrackerViewModel.swift in Sources */,
+				2AB0D8CE30F3D49006025204 /* CodexQuotaParser.swift in Sources */,
+				C91C78C3614F652EA52172EC /* CodexQuotaRefresher.swift in Sources */,
+				AEB3B56F643F5EE01F2B309E /* CodexQuotaSnapshot.swift in Sources */,
+				6E290DE0F1BE11EBA997A3E7 /* CodexQuotaStore.swift in Sources */,
+				89733C76B499DE3AFB3875EF /* ContentView.swift in Sources */,
+				1FF17CE4051F9D0735BA8C67 /* DashboardView.swift in Sources */,
+				1D18D6D32A774931C1E24DC6 /* OnboardingView.swift in Sources */,
+				EF9DEEF60761D57A8C547E95 /* ProviderCommandResolver.swift in Sources */,
+				87DDE244DE8B5F833E24BD53 /* QuotaProvider.swift in Sources */,
+				C164659440E60BC9B08798DC /* RelativeResetFormatter.swift in Sources */,
+				BC1E2F389295B91E87B03F35 /* ResetDateResolver.swift in Sources */,
+				358856AA5DF1209A8C5885B8 /* SettingsView.swift in Sources */,
+				CD57A5793329B72A1CA9EE1E /* ShellQuotaProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		443C5723CDB80332254BDB14 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F51D22AE147B5975C6B4A230 /* AIUsageTrackerWidget */;
+			targetProxy = C8346A897FAACDA5DB4956E6 /* PBXContainerItemProxy */;
+		};
+		46062C5658B0F5714A555F24 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D431A8215EDAECCDD3998383 /* AIUsageTracker */;
+			targetProxy = C7E522D9739E33D82ADB1F50 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3BDDEBB3B7F90E419D82F358 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = AIUsageTracker/AIUsageTracker.entitlements;
+				INFOPLIST_FILE = AIUsageTracker/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zer0.aiusagetracker;
+				PRODUCT_NAME = AIUsageTracker;
+			};
+			name = Debug;
+		};
+		4407B2D0C45651A7769810FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AIUsageTrackerWidget/AIUsageTrackerWidget.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = AIUsageTrackerWidget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zer0.aiusagetracker.widget;
+				PRODUCT_NAME = AIUsageTrackerWidget;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		44FD725307290482B3A981BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AIUsageTrackerWidget/AIUsageTrackerWidget.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = AIUsageTrackerWidget/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zer0.aiusagetracker.widget;
+				PRODUCT_NAME = AIUsageTrackerWidget;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		7FC01B2E6B786059FBE63E7B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zer0.aiusagetracker.tests;
+				PRODUCT_NAME = AIUsageTrackerTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AIUsageTracker.app/Contents/MacOS/AIUsageTracker";
+			};
+			name = Release;
+		};
+		80631BA6084EEA9222EDE22E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.3.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		B1B4782C00512F12BC7AAC56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zer0.aiusagetracker.tests;
+				PRODUCT_NAME = AIUsageTrackerTests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AIUsageTracker.app/Contents/MacOS/AIUsageTracker";
+			};
+			name = Debug;
+		};
+		B2F7DF8713745C8DF9594146 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = "";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.3.0;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		C1C57D83E5D6A31BB93301A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = AIUsageTracker/AIUsageTracker.entitlements;
+				INFOPLIST_FILE = AIUsageTracker/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zer0.aiusagetracker;
+				PRODUCT_NAME = AIUsageTracker;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		08BE9D0A5DE9CE4AB40958B0 /* Build configuration list for PBXProject "AIUsageTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				80631BA6084EEA9222EDE22E /* Debug */,
+				B2F7DF8713745C8DF9594146 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1E09B91EA562B105FC707678 /* Build configuration list for PBXNativeTarget "AIUsageTrackerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1B4782C00512F12BC7AAC56 /* Debug */,
+				7FC01B2E6B786059FBE63E7B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4344E068F5D674F21DB8769A /* Build configuration list for PBXNativeTarget "AIUsageTrackerWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				44FD725307290482B3A981BF /* Debug */,
+				4407B2D0C45651A7769810FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E853DFEC6D73EB9087421694 /* Build configuration list for PBXNativeTarget "AIUsageTracker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BDDEBB3B7F90E419D82F358 /* Debug */,
+				C1C57D83E5D6A31BB93301A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5A2EB5FBC05BB3BD5DFD57E5 /* Project object */;
+}
