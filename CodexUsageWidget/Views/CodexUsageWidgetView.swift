@@ -12,11 +12,11 @@ struct CodexUsageWidgetView: View {
         Group {
             switch family {
             case .systemSmall:
-                SquareWidget(snapshot: snapshot, data: data, theme: theme)
+                SmallWidgetView(snapshot: snapshot, data: data, theme: theme)
             case .systemMedium:
-                RectangularWidget(snapshot: snapshot, data: data, theme: theme)
+                MediumWidgetView(snapshot: snapshot, data: data, theme: theme)
             default:
-                LargeWidget(snapshot: snapshot, data: data, theme: theme)
+                LargeWidgetView(snapshot: snapshot, data: data, theme: theme)
             }
         }
         .containerBackground(theme.widgetBackground, for: .widget)
@@ -24,200 +24,186 @@ struct CodexUsageWidgetView: View {
     }
 }
 
-private struct WidgetShell<Content: View>: View {
-    let padding: CGFloat
-    let theme: UsageVisualTheme
-    @ViewBuilder let content: Content
+// MARK: - Small (systemSmall)
 
-    var body: some View {
-        ZStack(alignment: .bottomTrailing) {
-            RoundedRectangle(cornerRadius: 32)
-                .stroke(theme.borderGradient, lineWidth: 1.2)
-                .padding(1)
-            content
-                .padding(padding)
-        }
-    }
-}
-
-private struct SquareWidget: View {
+private struct SmallWidgetView: View {
     let snapshot: CodexQuotaSnapshot?
     let data: CodexQuotaSnapshot
     let theme: UsageVisualTheme
 
     var body: some View {
-        WidgetShell(padding: 13, theme: theme) {
-            VStack(alignment: .leading, spacing: 9) {
-                HeaderView(compact: true, theme: theme)
-                CompactQuotaBlock(label: "Current", percent: data.sessionPercent, resetAt: data.sessionResetAt, theme: theme)
-                CompactQuotaBlock(label: "Weekly", percent: data.weeklyPercent, resetAt: data.weeklyResetAt, theme: theme)
-                StatusLine(snapshot: snapshot, status: snapshot == nil ? .missingProvider : data.status, compact: true, theme: theme)
+        VStack(spacing: 6) {
+            HStack(spacing: 6) {
+                PixelBotIcon(size: 18, theme: theme)
+                Text(theme.providerTitle)
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .foregroundStyle(CodexUsageTheme.text.opacity(0.92))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                Spacer(minLength: 0)
+                StatusDot(snapshot: snapshot, status: snapshot == nil ? .missingProvider : data.status, theme: theme, diameter: 7)
             }
+
+            QuotaCardView(label: "Current", icon: "bolt.fill", percent: data.sessionPercent, resetAt: data.sessionResetAt, sizeClass: .small, theme: theme)
+            QuotaCardView(label: "Weekly", icon: "calendar", percent: data.weeklyPercent, resetAt: data.weeklyResetAt, sizeClass: .small, theme: theme)
         }
     }
 }
 
-private struct RectangularWidget: View {
+// MARK: - Medium (systemMedium)
+
+private struct MediumWidgetView: View {
     let snapshot: CodexQuotaSnapshot?
     let data: CodexQuotaSnapshot
     let theme: UsageVisualTheme
 
     var body: some View {
-        WidgetShell(padding: 14, theme: theme) {
-            HStack(spacing: 13) {
-                VStack(alignment: .leading, spacing: 10) {
-                    HeaderView(compact: true, theme: theme)
-                    StatusLine(snapshot: snapshot, status: snapshot == nil ? .missingProvider : data.status, compact: true, theme: theme)
-                    Spacer(minLength: 0)
-                    if theme.providerTitle == "Codex" {
-                        Image("CodexPet")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 52, height: 52)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                            .opacity(0.92)
-                    }
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                PixelBotIcon(size: 36, theme: theme)
+                VStack(alignment: .leading, spacing: -2) {
+                    Text("Usage")
+                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .foregroundStyle(CodexUsageTheme.text)
+                        .lineLimit(1)
+                    Text(theme.providerTitle)
+                        .font(.system(size: 12, weight: .regular, design: .rounded))
+                        .foregroundStyle(theme.subtext)
+                        .lineLimit(1)
                 }
-                .frame(width: 112, alignment: .leading)
+                Spacer(minLength: 0)
+                LastUpdatedPill(snapshot: snapshot, theme: theme, fontSize: 10)
+            }
+            .frame(width: 110, alignment: .leading)
 
-                VStack(spacing: 10) {
-                    QuotaCardView(label: "Current", percent: data.sessionPercent, resetAt: data.sessionResetAt, isCompact: true, theme: theme)
-                    QuotaCardView(label: "Weekly", percent: data.weeklyPercent, resetAt: data.weeklyResetAt, isCompact: true, theme: theme)
-                }
+            VStack(spacing: 8) {
+                QuotaCardView(label: "Current", icon: "bolt.fill", percent: data.sessionPercent, resetAt: data.sessionResetAt, sizeClass: .medium, theme: theme)
+                QuotaCardView(label: "Weekly", icon: "calendar", percent: data.weeklyPercent, resetAt: data.weeklyResetAt, sizeClass: .medium, theme: theme)
             }
         }
     }
 }
 
-private struct LargeWidget: View {
+// MARK: - Large (systemLarge)
+
+private struct LargeWidgetView: View {
     let snapshot: CodexQuotaSnapshot?
     let data: CodexQuotaSnapshot
     let theme: UsageVisualTheme
 
     var body: some View {
-        WidgetShell(padding: 28, theme: theme) {
-            VStack(alignment: .leading, spacing: 22) {
-                HStack(alignment: .center, spacing: 18) {
-                    HeaderView(compact: false, theme: theme)
-                    Spacer()
-                    Image(systemName: "chart.bar.fill")
-                        .font(.system(size: 34, weight: .semibold))
-                        .foregroundStyle(Color.white.opacity(0.90))
-                }
+        VStack(spacing: 0) {
+            HeaderView(
+                snapshot: snapshot,
+                data: data,
+                theme: theme,
+                titleSize: 26,
+                subtitleSize: 13,
+                iconSize: 36
+            )
 
-                QuotaCardView(label: "Current", percent: data.sessionPercent, resetAt: data.sessionResetAt, isCompact: false, theme: theme)
-                QuotaCardView(label: "Weekly", percent: data.weeklyPercent, resetAt: data.weeklyResetAt, isCompact: false, theme: theme)
+            Spacer(minLength: 10)
 
-                HStack {
-                    StatusLine(snapshot: snapshot, status: snapshot == nil ? .missingProvider : data.status, compact: false, theme: theme)
-                    Spacer()
-                    if theme.providerTitle == "Codex" {
-                        Image("CodexPet")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 54, height: 54)
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
-                            .opacity(0.9)
-                    }
-                }
+            VStack(spacing: 10) {
+                QuotaCardView(label: "Current", icon: "bolt.fill", percent: data.sessionPercent, resetAt: data.sessionResetAt, sizeClass: .large, theme: theme)
+                QuotaCardView(label: "Weekly", icon: "calendar", percent: data.weeklyPercent, resetAt: data.weeklyResetAt, sizeClass: .large, theme: theme)
             }
+
+            Spacer(minLength: 10)
+
+            FooterStatusView(snapshot: snapshot, status: snapshot == nil ? .missingProvider : data.status, theme: theme, fontSize: 11)
+                .frame(maxWidth: .infinity)
         }
     }
 }
+
+// MARK: - Header
 
 private struct HeaderView: View {
-    let compact: Bool
+    let snapshot: CodexQuotaSnapshot?
+    let data: CodexQuotaSnapshot
     let theme: UsageVisualTheme
+    let titleSize: CGFloat
+    let subtitleSize: CGFloat
+    let iconSize: CGFloat
 
     var body: some View {
-        HStack(spacing: compact ? 9 : 18) {
-            PixelBotIcon(isCompact: compact, isClaude: theme.providerTitle == "ClaudeCode")
-            VStack(alignment: .leading, spacing: compact ? -1 : 2) {
+        HStack(alignment: .center, spacing: iconSize * 0.32) {
+            PixelBotIcon(size: iconSize, theme: theme)
+            VStack(alignment: .leading, spacing: -1) {
                 Text("Usage")
-                    .font(.system(size: compact ? 24 : 42, weight: .bold, design: .rounded))
+                    .font(.system(size: titleSize, weight: .bold, design: .rounded))
                     .foregroundStyle(CodexUsageTheme.text)
                     .lineLimit(1)
                 Text(theme.providerTitle)
-                    .font(.system(size: compact ? 12 : 24, weight: .medium, design: .rounded))
+                    .font(.system(size: subtitleSize, weight: .regular, design: .rounded))
                     .foregroundStyle(theme.subtext)
                     .lineLimit(1)
             }
             Spacer(minLength: 0)
-            if compact {
-                Image(systemName: "chart.bar.fill")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.84))
-            }
+            LastUpdatedPill(snapshot: snapshot, theme: theme, fontSize: subtitleSize)
         }
     }
 }
 
-private struct CompactQuotaBlock: View {
-    let label: String
-    let percent: Int
-    let resetAt: Date?
-    let theme: UsageVisualTheme
+// MARK: - Status indicator pieces
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(percent)%")
-                    .font(.system(size: 22, weight: .bold, design: .rounded))
-                    .foregroundStyle(CodexUsageTheme.text)
-                Spacer(minLength: 4)
-                Text(label)
-                    .font(.system(size: 10, weight: .bold, design: .rounded))
-                    .foregroundStyle(CodexUsageTheme.pillText)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(Capsule().fill(theme.pill.opacity(0.45)))
-            }
-            QuotaProgressBar(percent: percent, isCompact: true, theme: theme)
-            Text(RelativeResetFormatter.string(until: resetAt))
-                .font(.system(size: 10, weight: .medium, design: .rounded))
-                .foregroundStyle(theme.subtext)
-                .lineLimit(1)
-        }
-        .padding(8)
-        .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(Color.white.opacity(0.055))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(CodexUsageTheme.cardBorder, lineWidth: 1))
-        )
-    }
-}
-
-private struct StatusLine: View {
+private struct StatusDot: View {
     let snapshot: CodexQuotaSnapshot?
     let status: QuotaStatus
-    let compact: Bool
     let theme: UsageVisualTheme
+    let diameter: CGFloat
 
     var body: some View {
-        HStack(spacing: compact ? 5 : 8) {
-            Circle()
-                .fill(status == .lowQuota ? CodexUsageTheme.coral : theme.accent)
-                .frame(width: compact ? 5 : 7, height: compact ? 5 : 7)
-            Text(text)
-                .font(.system(size: compact ? 10 : 17, weight: .medium, design: .rounded))
-                .foregroundStyle(status == .lowQuota ? CodexUsageTheme.coral : theme.subtext)
-                .lineLimit(1)
+        Circle()
+            .fill(color)
+            .frame(width: diameter, height: diameter)
+            .shadow(color: color.opacity(0.6), radius: diameter * 0.4)
+    }
+
+    private var color: Color {
+        guard snapshot != nil else { return CodexUsageTheme.subtext }
+        switch status {
+        case .lowQuota: return CodexUsageTheme.coral
+        case .missingProvider, .parseError, .commandError: return CodexUsageTheme.coral
+        case .stale: return Color(red: 0.95, green: 0.78, blue: 0.42)
+        default: return theme.accent
         }
+    }
+}
+
+private struct LastUpdatedPill: View {
+    let snapshot: CodexQuotaSnapshot?
+    let theme: UsageVisualTheme
+    let fontSize: CGFloat
+
+    var body: some View {
+        HStack(spacing: fontSize * 0.32) {
+            Image(systemName: "clock")
+                .font(.system(size: fontSize * 0.95, weight: .medium))
+                .foregroundStyle(theme.subtext)
+            Text(text)
+                .font(.system(size: fontSize * 0.95, weight: .medium, design: .rounded))
+                .foregroundStyle(theme.subtext)
+                .lineLimit(1)
+                .fixedSize()
+        }
+        .padding(.horizontal, fontSize * 0.55)
+        .padding(.vertical, fontSize * 0.30)
+        .background(
+            Capsule().fill(Color.white.opacity(0.06))
+                .overlay(Capsule().stroke(Color.white.opacity(0.05), lineWidth: 1))
+        )
     }
 
     private var text: String {
-        guard let snapshot else { return "No data" }
-        switch status {
-        case .lowQuota:
-            return "Low quota"
-        case .missingProvider:
-            return "Provider missing"
-        case .parseError:
-            return "Parse error"
-        case .commandError:
-            return "Command error"
-        default:
-            return "Updated \(snapshot.lastUpdatedAt.formatted(date: .omitted, time: .shortened))"
-        }
+        guard let snapshot else { return "—" }
+        let interval = Date().timeIntervalSince(snapshot.lastUpdatedAt)
+        if interval < 60 { return "now" }
+        let minutes = Int(interval / 60)
+        if minutes < 60 { return "\(minutes)m" }
+        let hours = minutes / 60
+        if hours < 24 { return "\(hours)h" }
+        return "\(hours / 24)d"
     }
 }

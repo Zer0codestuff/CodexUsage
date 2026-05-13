@@ -1,6 +1,8 @@
-# Codex Usage
+# AI Usage Tracker
 
 Native macOS app + WidgetKit desktop widgets for visualizing Codex and Claude Code quota usage.
+
+The product display name is **AI Usage Tracker**. Internal Xcode targets and bundle identifiers still use the `CodexUsage` name for backwards compatibility with existing snapshot storage and app-group entitlements.
 
 Codex Usage is designed around a simple rule: the macOS app refreshes quota data, then the widgets render the latest stored snapshot. Widgets never run shell commands directly.
 
@@ -14,7 +16,7 @@ Codex Usage is designed around a simple rule: the macOS app refreshes quota data
 
 ## Install
 
-Download or build the DMG, drag `CodexUsage.app` to `/Applications`, then open the app once. In macOS widget editing mode, search for `Codex Usage` and add the widget to the desktop.
+Download or build the DMG, drag `CodexUsage.app` to `/Applications` (it will appear in Finder as **AI Usage Tracker**), then open the app once. In macOS widget editing mode, search for `AI Usage Tracker` and add the widget to the desktop.
 
 If the widget does not appear immediately, open the app once and wait a few seconds. macOS can cache WidgetKit extension registration.
 

@@ -35,8 +35,8 @@ struct CodexUsageWidget: Widget {
         StaticConfiguration(kind: kind, provider: CodexUsageWidgetProvider()) { entry in
             CodexUsageWidgetView(snapshot: entry.snapshot)
         }
-        .configurationDisplayName("Codex Usage")
-        .description("Track Codex quota usage.")
+        .configurationDisplayName("AI Usage Tracker")
+        .description("Track Codex and Claude Code quota usage at a glance.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
