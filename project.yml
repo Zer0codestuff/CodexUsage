@@ -34,6 +34,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.zer0.codexusage
         INFOPLIST_FILE: CodexUsage/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: YES
     dependencies:
       - target: CodexUsageWidget
         embed: true
@@ -51,6 +52,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.zer0.codexusage.widget
         INFOPLIST_FILE: CodexUsageWidget/Info.plist
         SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: YES
   CodexUsageTests:
     type: bundle.unit-test
     platform: macOS

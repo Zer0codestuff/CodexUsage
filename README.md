@@ -18,6 +18,8 @@ Download or build the DMG, drag `CodexUsage.app` to `/Applications`, then open t
 
 If the widget does not appear immediately, open the app once and wait a few seconds. macOS can cache WidgetKit extension registration.
 
+If macOS still does not list it, quit and reopen the app after installing the latest DMG. Development builds must keep App Sandbox enabled for both the app and widget targets so WidgetKit registers the extension.
+
 ## Provider discovery
 
 In Settings, choose one of the supported providers:
