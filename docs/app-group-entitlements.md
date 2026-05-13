@@ -2,7 +2,9 @@
 
 The project keeps the App Group entitlement out of the default entitlement files so local builds and unsigned DMG packaging work without an Apple Developer Team.
 
-App Sandbox stays enabled for both the app and widget targets through `ENABLE_APP_SANDBOX: YES` in `project.yml`. Keep that setting on: WidgetKit may refuse to register the extension if the built app extension is not sandboxed.
+App Sandbox stays enabled for the widget target through `ENABLE_APP_SANDBOX: YES` in `project.yml`. Keep that setting on: WidgetKit may refuse to register the extension if the built app extension is not sandboxed.
+
+The main app intentionally stays unsandboxed for local/ad-hoc builds so it can execute quota provider scripts under `~/.hermes`. A fully sandboxed public build would need a user-selected security-scoped provider script or a helper/service architecture instead of reading dotfiles directly.
 
 For a fully signed build, add this entitlement to both the app and widget targets after registering the App Group in Apple Developer:
 

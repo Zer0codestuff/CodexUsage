@@ -34,7 +34,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.zer0.codexusage
         INFOPLIST_FILE: CodexUsage/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ENABLE_APP_SANDBOX: YES
     dependencies:
       - target: CodexUsageWidget
         embed: true

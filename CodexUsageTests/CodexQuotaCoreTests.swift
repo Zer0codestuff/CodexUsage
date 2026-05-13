@@ -75,7 +75,7 @@ final class CodexQuotaCoreTests: XCTestCase {
         let fallback = FileManager.default.temporaryDirectory
             .appendingPathComponent("CodexUsageTests-\(UUID().uuidString)")
             .appendingPathComponent("snapshot.json")
-        let store = CodexQuotaStore(defaults: defaults, sharedContainerURL: nil, fallbackURL: fallback)
+        let store = CodexQuotaStore(defaults: defaults, sharedContainerURL: nil, fallbackURL: fallback, additionalFallbackURLs: [])
         store.clearSnapshot()
 
         let snapshot = CodexQuotaSnapshot.sample
